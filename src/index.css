@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* iOS safe area support */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  body {
+    @apply bg-brand-light text-slate-800 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent images/media from overflowing their containers */
+  img, video, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Improve touch responsiveness on all buttons */
+  button, a {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-brand-dark;
+  }
+
+  /* Better focus ring for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-accent;
+  }
+
+  /* Ensure no horizontal overflow anywhere */
+  * {
+    min-width: 0;
+  }
+}
+
+@layer components {
+  .auth-panel {
+    @apply rounded-[2rem] border border-white/70 bg-white/90 shadow-[0_24px_80px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl;
+  }
+
+  .auth-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-accent/10 bg-brand-accent/5 px-3 py-1 text-[11px] font-black uppercase tracking-[0.24em] text-brand-accent;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-soft rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-brand-dark text-white hover:bg-brand-dark/90 px-6 py-3 rounded-xl font-medium transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none min-h-[44px];
+  }
+
+  .btn-secondary {
+    @apply bg-white text-brand-dark border border-slate-200 hover:bg-slate-50 px-6 py-3 rounded-xl font-medium transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none min-h-[44px];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-accent/20 focus:border-brand-accent outline-none transition-all placeholder:text-slate-400 min-h-[44px];
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-brand-light hover:text-brand-accent transition-all cursor-pointer min-h-[44px];
+  }
+
+  .sidebar-item-active {
+    @apply bg-brand-accent/10 text-brand-accent font-medium;
+  }
+
+  /* Consistent page section header */
+  .section-overline {
+    @apply text-[11px] font-black text-brand-accent uppercase tracking-[0.3em];
+  }
+
+  /* Safe container that won't overflow */
+  .page-container {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8;
+  }
+
+  .dashboard-heading {
+    @apply font-black tracking-tight;
+  }
+
+  .dashboard-subheading {
+    @apply text-slate-500 font-semibold leading-relaxed;
+  }
+}
+
+/* ─── Scrollbars ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Hide scrollbar (cross-browser) */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thin custom scrollbar for scrollable panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* ─── Gradients ───────────────────────────────────────── */
+.bg-mesh-gradient {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(79, 70, 229, 0.05) 0px, transparent 50%);
+}
+
+.bg-auth-gradient {
+  background: linear-gradient(135deg, #1a237e 0%, #4f46e5 100%);
+}
+
+/* ─── Animation helpers ───────────────────────────────── */
+@keyframes ping-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.5); }
+}
+.animate-ping-slow {
+  animation: ping-slow 2s ease-in-out infinite;
+}
+
+/* ─── Mobile-specific fixes ───────────────────────────── */
+@media (max-width: 640px) {
+  /* Prevent any element from causing horizontal scroll */
+  .overflow-x-clip {
+    overflow-x: clip;
+  }
+
+  /* Ensure tap targets are always >= 44px */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Safe padding at page bottom for mobile browsers with bottom bars */
+  .pb-safe {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
